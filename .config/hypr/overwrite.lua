@@ -61,6 +61,51 @@ hl.unbind("SUPER + ALT + SHIFT + F")
 o.bind("SUPER + SHIFT + F", "File manager", "setsid uwsm-app -- dolphin --new-window")
 o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", 'setsid uwsm-app -- dolphin --new-window "$(omarchy cmd terminal cwd)"')
 
+-- File manager scratchpad (vaxry style): one Dolphin, tagged files-scratchpad,
+-- lives hidden on Omarchy's scratchpad (SUPER + S) from login. SUPER + E moves it onto the current
+-- workspace, and pressing it again sends it back to the scratchpad.
+local FILES = "special:scratchpad"
+local FILES_TAG = "files-scratchpad"
+local FILES_CMD = "uwsm-app -- dolphin --new-window"
+
+local function files_window()
+    for _, window in ipairs(hl.get_windows()) do
+        local tags = window.tags
+        if type(tags) == "string" then
+            tags = { tags }
+        end
+        for _, tag in ipairs(tags or {}) do
+            -- Rule-applied tags are reported with a trailing "*".
+            if tag:match("^" .. FILES_TAG:gsub("%-", "%%-") .. "%*?$") then
+                return window
+            end
+        end
+    end
+end
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd(FILES_CMD, { workspace = FILES .. " silent", tag = "+" .. FILES_TAG })
+end)
+
+function o.toggle_files_scratchpad()
+    local window = files_window()
+    local monitor = hl.get_active_monitor()
+    local current = monitor and monitor.active_workspace
+
+    if not window then
+        -- It was closed: start a new one right here.
+        hl.exec_cmd(FILES_CMD, { tag = "+" .. FILES_TAG })
+    elseif window.workspace and window.workspace.name == FILES then
+        if current then
+            hl.dispatch(hl.dsp.window.move({ workspace = tostring(current.id), follow = true, window = window }))
+        end
+        hl.dispatch(hl.dsp.focus({ window = window }))
+    else
+        hl.dispatch(hl.dsp.window.move({ workspace = FILES, follow = false, window = window }))
+    end
+end
+o.bind("SUPER + E", "Toggle file manager scratchpad", o.toggle_files_scratchpad)
+
 -- Float Okular like Omarchy floats Evince.
 o.window("org.kde.okular", { tag = "+floating-window" })
 
