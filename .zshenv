@@ -102,6 +102,10 @@ case ":$PATH:" in
 *) PATH="${PATH:+$PATH:}$RUST_PATH/bin" ;;
 esac
 case ":$PATH:" in
+*":$HOME/.laravel/bin:"*) ;;
+*) PATH="${PATH:+$PATH:}$HOME/.laravel/bin" ;;
+esac
+case ":$PATH:" in
 *":$GOPATH/bin:"*) ;;
 *) PATH="${PATH:+$PATH:}$GOPATH/bin" ;;
 esac
@@ -110,9 +114,6 @@ case ":$PATH:" in
 *) PATH="${PATH:+$PATH:}$JAVA_HOME/bin" ;;
 esac
 export PATH
-
-# rustup/cargo shell setup
-[[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
 # bob (Neovim version manager) environment
 [[ -r "$HOME/.local/share/bob/env/env.sh" ]] && source "$HOME/.local/share/bob/env/env.sh"

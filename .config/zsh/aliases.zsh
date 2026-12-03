@@ -25,6 +25,7 @@ sff() {
 
 if command -v zoxide &>/dev/null; then
     alias cd="zd"
+    alias cdi="__zoxide_zi"
     zd() {
         if [ $# -eq 0 ]; then
             builtin cd ~ && return

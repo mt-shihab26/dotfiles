@@ -3,7 +3,8 @@ if command -v mise &>/dev/null; then
 fi
 
 if command -v zoxide &>/dev/null; then
-    eval "$(zoxide init --cmd cd zsh)"
+    # --no-cmd: `cd` is the zd alias in aliases.zsh, which calls __zoxide_z
+    eval "$(zoxide init --no-cmd zsh)"
 fi
 
 if command -v fzf &>/dev/null; then

@@ -8,6 +8,9 @@ export BAT_THEME=ansi
 export MANROFFOPT="-c"
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
+# Shopify CLI uses the system cloudflared instead of downloading its own
+export SHOPIFY_CLI_CLOUDFLARED_PATH=/usr/bin/cloudflared
+
 # Generate rustup/cargo completions if they don't exist
 if command -v rustup &>/dev/null; then
     COMPLETION_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"
