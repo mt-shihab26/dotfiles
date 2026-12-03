@@ -7,3 +7,6 @@ source "$HOME/.config/zsh/keybindings.zsh"
 export SHOPIFY_CLI_CLOUDFLARED_PATH=/usr/bin/cloudflared
 
 . "$HOME/.config/laravel-cli/env.sh"
+
+# rustup/cargo
+. "$HOME/.cargo/env"
