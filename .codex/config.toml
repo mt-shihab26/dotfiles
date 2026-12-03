@@ -1,4 +1,4 @@
-model = "gpt-6.1-sol"
+model = "gpt-6-luna"
 model_reasoning_effort = "medium"
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
@@ -11,3 +11,6 @@ screen_reader_detection_done = true
 
 [notice]
 hide_full_access_warning = true
+
+[projects."/home/shihab/projects/strokr"]
+trust_level = "trusted"
