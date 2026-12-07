@@ -21,6 +21,7 @@ entries=(
   nvim                     # Neovim
   omarchy-browser          # Browser (still routes http/https links)
   omarchy-terminal         # Terminal
+  foot                     # Foot (terminal is still on Super+Enter)
   omarchy-agent            # Agent (coding agent picker)
   voxtype-configure        # Voxtype Configuration
 )
