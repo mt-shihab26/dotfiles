@@ -24,6 +24,7 @@ entries=(
   omarchy-terminal         # Terminal
   foot                     # Foot (terminal is still on Super+Enter)
   omarchy-agent            # Agent (coding agent picker)
+  Herdr                    # Herdr (agent workspace manager)
   voxtype-configure        # Voxtype Configuration
 )
 
