@@ -24,7 +24,4 @@ mapfile -t model_types < <(
 xdg-mime default f3d.desktop "${model_types[@]}"
 echo "Default for: ${model_types[*]}"
 
-echo -e "\n==> Rebuilding the KDE service cache for Open With menus..."
-XDG_MENU_PREFIX=arch- kbuildsycoca6 --noincremental &>/dev/null
-
 echo -e "\nF3D installed."

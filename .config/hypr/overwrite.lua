@@ -52,21 +52,12 @@ o.bind("CTRL + SHIFT + DELETE", "Clear clipboard history", "clipboard-clear")
 -- Restart the Omarchy shell.
 o.bind("SUPER + CTRL + ALT + S", "Restart Omarchy shell", "omarchy restart shell")
 
--- Use KDE apps in place of Omarchy's GNOME defaults (installed by the per-app scripts in setup/os).
--- Dolphin needs the arch- menu prefix to populate "Open With" outside Plasma.
-hl.env("XDG_MENU_PREFIX", "arch-")
-
-hl.unbind("SUPER + SHIFT + F")
-hl.unbind("SUPER + ALT + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", "setsid uwsm-app -- dolphin --new-window")
-o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", 'setsid uwsm-app -- dolphin --new-window "$(omarchy cmd terminal cwd)"')
-
--- File manager scratchpad (vaxry style): one Dolphin, tagged files-scratchpad,
+-- File manager scratchpad (vaxry style): one Folio, tagged files-scratchpad,
 -- lives hidden on Omarchy's scratchpad (SUPER + S) from login. SUPER + E moves it onto the current
 -- workspace, and pressing it again sends it back to the scratchpad.
 local FILES = "special:scratchpad"
 local FILES_TAG = "files-scratchpad"
-local FILES_CMD = "uwsm-app -- dolphin --new-window"
+local FILES_CMD = "uwsm-app -- folio"
 
 local function files_window()
     for _, window in ipairs(hl.get_windows()) do
@@ -105,12 +96,6 @@ function o.toggle_files_scratchpad()
     end
 end
 o.bind("SUPER + E", "Toggle file manager scratchpad", o.toggle_files_scratchpad)
-
--- Float Okular like Omarchy floats Evince.
-o.window("org.kde.okular", { tag = "+floating-window" })
-
--- Float Kate like a gedit-style scratch editor.
-o.window("org.kde.kate", { tag = "+floating-window" })
 
 -- Open Blender's file picker (File > Open / Import / Export) large and centered instead of its small default.
 -- It opens titled "File Browser" and renames itself to "Blender File View" afterwards, so match both.

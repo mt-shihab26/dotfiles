@@ -14,8 +14,6 @@ own changes on top of it and is linked into `~` with [GNU Stow](https://www.gnu.
   (`.config/omarchy/plugins/mt-shihab26.background`, enabled by `setup/os/background.sh`),
   and my old multi-account agents plugin kept for reference
   (`.config/omarchy/plugins/mt-shihab26.agents-plugin`, disabled in favor of `omarchy.agents`).
-- **KDE apps instead of Omarchy's GNOME ones**: Dolphin, Okular, Kate (set up as a minimal
-  gedit-style editor), Partition Manager and Ark, one script each in `setup/os`.
 - **Shell and terminals**: zsh, tmux with a sessionizer, kitty and ghostty.
 - **Scripts** (`.bin`): sessionizer, wallpaper cycling, notes autocommit and other helpers.
 
@@ -27,7 +25,7 @@ cd ~/dotfiles
 ./link.sh
 ```
 
-Then run whichever setup scripts you need from `setup/`, e.g. `setup/os/dolphin.sh`.
+Then run whichever setup scripts you need from `setup/`, e.g. `setup/os/f3d.sh`.
 Packages are installed through the Omarchy CLI (`omarchy pkg add`).
 
 ## Uninstall
