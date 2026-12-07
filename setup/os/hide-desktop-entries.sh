@@ -19,6 +19,7 @@ entries=(
   system-config-printer    # Print Settings
   omasnap                  # Screenshot
   nvim                     # Neovim
+  vim                      # Vim
   omarchy-browser          # Browser (still routes http/https links)
   omarchy-terminal         # Terminal
   foot                     # Foot (terminal is still on Super+Enter)
