@@ -15,6 +15,12 @@ hide_full_access_warning = true
 [projects."/home/shihab/projects/strokr"]
 trust_level = "trusted"
 
+[projects."/home/shihab/projects/quick-office-application"]
+trust_level = "trusted"
+
+[projects."/home/shihab/projects/stockly"]
+trust_level = "trusted"
+
 [marketplaces.openai-bundled]
 source_type = "local"
 source = "/home/shihab/.codex/.tmp/bundled-marketplaces/openai-bundled"
