@@ -21,6 +21,9 @@ trust_level = "trusted"
 [projects."/home/shihab/projects/stockly"]
 trust_level = "trusted"
 
+[projects."/home/shihab/learns/books"]
+trust_level = "trusted"
+
 [marketplaces.openai-bundled]
 source_type = "local"
 source = "/home/shihab/.codex/.tmp/bundled-marketplaces/openai-bundled"
