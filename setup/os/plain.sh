@@ -18,7 +18,7 @@ mapfile -t text_types < <(
         printf '%s\n' \
             text/markdown text/x-markdown text/x-log text/x-readme text/x-patch text/x-diff \
             text/x-python text/x-python3 text/x-rust text/x-go text/javascript application/javascript \
-            application/x-php text/x-csv text/csv application/x-zerosize
+            application/x-php text/x-csv text/csv text/tab-separated-values application/x-zerosize
     } | grep -v '^$' | sort -u
 )
 xdg-mime default plain.desktop "${text_types[@]}"
